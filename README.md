@@ -4,10 +4,13 @@ A simple Student Dashboard built with React, TypeScript, and Vite for Lab Task 1
 
 ## Features
 
-- Reusable `DashboardHeader`, `StudentCard`, `CourseTag`, and `StatBadge` components
+- Reusable dashboard sections and student card components in `.tsx` files
+- `CourseTag` badges for enrolled courses and `StatBadge` values for GPA and class summary
 - Student information, GPA, and enrolled courses
-- PropTypes checks and TypeScript prop types
+- TypeScript prop types and PropTypes validation
 - Responsive layout with shared CSS variables
+
+This is the static UI for Lab 1. Search, state management, forms, and context are not included.
 
 ## Run the project
 

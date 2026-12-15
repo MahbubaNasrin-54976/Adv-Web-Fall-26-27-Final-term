@@ -1,17 +1,27 @@
 :root {
-  --color-primary: #286b4d;
-  --color-text: #222222;
-  --color-muted: #666666;
-  --color-border: #dddddd;
-  --color-background: #f7f8f7;
-  --color-card: #ffffff;
-  --space-small: 8px;
-  --space-medium: 16px;
-  --space-large: 24px;
-  font-family: Arial, sans-serif;
-  color: var(--color-text);
+  font-family: 'DM Sans', sans-serif;
+  color: var(--color-ink);
   background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  --color-primary: #286b52;
+  --color-primary-dark: #1d503d;
+  --color-ink: #20312b;
+  --color-muted: #77847e;
+  --color-border: #e5ebe7;
+  --color-background: #f5f8f6;
+  --color-card: #ffffff;
+  --color-soft: #eaf3ee;
+  --font-small: 0.82rem;
+  --font-body: 1rem;
+  --font-heading: 1.65rem;
+  --space-small: 0.5rem;
+  --space-medium: 1rem;
+  --space-large: 1.5rem;
 }
 
 * { box-sizing: border-box; }
-body { min-width: 320px; min-height: 100vh; margin: 0; }
+body { min-width: 320px; min-height: 100vh; margin: 0; font-size: var(--font-body); }
+a { color: inherit; }
