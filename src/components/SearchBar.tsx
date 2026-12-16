@@ -1,11 +1,8 @@
-import PropTypes from 'prop-types'
+import { useStudents } from '../contexts/StudentContext'
 
-type SearchBarProps = {
-  query: string
-  onQueryChange: (query: string) => void
-}
+export default function SearchBar() {
+  const { query, setQuery } = useStudents()
 
-export default function SearchBar({ query, onQueryChange }: SearchBarProps) {
   return (
     <label className="search-control">
       <span>Search students</span>
@@ -13,13 +10,9 @@ export default function SearchBar({ query, onQueryChange }: SearchBarProps) {
         type="search"
         value={query}
         placeholder="Name or major..."
-        onChange={(event) => onQueryChange(event.target.value)}
+        onChange={(event) => setQuery(event.target.value)}
       />
     </label>
   )
 }
 
-Object.assign(SearchBar, { propTypes: {
-  query: PropTypes.string.isRequired,
-  onQueryChange: PropTypes.func.isRequired,
-} })

@@ -1,10 +1,5 @@
-import PropTypes from 'prop-types'
+import { useStudents } from '../contexts/StudentContext'
 import type { SortOption } from '../types'
-
-type SortControlsProps = {
-  sortBy: SortOption
-  onSortChange: (sortBy: SortOption) => void
-}
 
 const options: { value: SortOption; label: string }[] = [
   { value: 'default', label: 'Default' },
@@ -12,7 +7,9 @@ const options: { value: SortOption; label: string }[] = [
   { value: 'gpa', label: 'GPA high to low' },
 ]
 
-export default function SortControls({ sortBy, onSortChange }: SortControlsProps) {
+export default function SortControls() {
+  const { sortBy, setSortBy } = useStudents()
+
   return (
     <div className="sort-controls" role="group" aria-label="Sort students">
       <span>Sort by</span>
@@ -22,7 +19,7 @@ export default function SortControls({ sortBy, onSortChange }: SortControlsProps
           className={sortBy === option.value ? 'is-selected' : ''}
           type="button"
           aria-pressed={sortBy === option.value}
-          onClick={() => onSortChange(option.value)}
+          onClick={() => setSortBy(option.value)}
         >
           {option.label}
         </button>
@@ -31,7 +28,3 @@ export default function SortControls({ sortBy, onSortChange }: SortControlsProps
   )
 }
 
-Object.assign(SortControls, { propTypes: {
-  sortBy: PropTypes.oneOf(['default', 'name', 'gpa'] as const).isRequired,
-  onSortChange: PropTypes.func.isRequired,
-} })

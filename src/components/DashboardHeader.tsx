@@ -1,9 +1,14 @@
 import PropTypes from 'prop-types'
+import { useStudents } from '../contexts/StudentContext'
+import { useTheme } from '../contexts/ThemeContext'
 import type { NavigationLink } from '../types'
 
-type DashboardHeaderProps = { title: string; tagline: string; links: NavigationLink[]; favoriteCount: number }
+type DashboardHeaderProps = { title: string; tagline: string; links: NavigationLink[] }
 
-export default function DashboardHeader({ title, tagline, links, favoriteCount }: DashboardHeaderProps) {
+export default function DashboardHeader({ title, tagline, links }: DashboardHeaderProps) {
+  const { favoriteIds } = useStudents()
+  const { theme, toggleTheme } = useTheme()
+
   return (
     <header className="dashboard-header">
       <div>
@@ -16,9 +21,12 @@ export default function DashboardHeader({ title, tagline, links, favoriteCount }
       </nav>
       <div className="favorite-summary" aria-live="polite">
         <span aria-hidden="true">♥</span>
-        <strong>{favoriteCount}</strong>
+        <strong>{favoriteIds.length}</strong>
         <span>Favorites</span>
       </div>
+      <button className="theme-toggle" type="button" onClick={toggleTheme}>
+        Switch to {theme === 'light' ? 'dark' : 'light'} mode
+      </button>
     </header>
   )
 }
@@ -27,5 +35,4 @@ Object.assign(DashboardHeader, { propTypes: {
   title: PropTypes.string.isRequired,
   tagline: PropTypes.string.isRequired,
   links: PropTypes.arrayOf(PropTypes.shape({ label: PropTypes.string.isRequired, href: PropTypes.string.isRequired }).isRequired).isRequired,
-  favoriteCount: PropTypes.number.isRequired,
 } })
