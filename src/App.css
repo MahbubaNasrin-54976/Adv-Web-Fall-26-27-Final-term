@@ -10,6 +10,8 @@
 .navigation a:hover { color: var(--color-primary); }
 .favorite-summary { display: flex; align-items: center; gap: 0.45rem; padding: 0.55rem 0.8rem; border: 1px solid var(--color-border); border-radius: 999px; color: #a33e5c; background: var(--color-card); font-size: var(--font-small); }
 .favorite-summary strong { color: var(--color-ink); }
+.theme-toggle, .remove-button { padding: 0.55rem 0.8rem; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-primary-dark); background: var(--color-card); font: inherit; font-size: var(--font-small); cursor: pointer; }
+.theme-toggle:hover, .remove-button:hover { background: var(--color-soft); }
 main { padding-top: 2rem; }
 .overview-section { margin-bottom: 2.5rem; }
 .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 1rem; margin-bottom: 1rem; }
@@ -35,6 +37,25 @@ main { padding-top: 2rem; }
 .loading-state { display: flex; min-height: 180px; align-items: center; justify-content: center; gap: 0.8rem; color: var(--color-muted); }
 .loading-spinner { width: 24px; height: 24px; border: 3px solid var(--color-border); border-top-color: var(--color-primary); border-radius: 50%; animation: spin 0.8s linear infinite; }
 .empty-state { padding: 2rem; border: 1px dashed var(--color-border); border-radius: 12px; color: var(--color-muted); text-align: center; }
+.add-student-section { margin: 2rem 0 2.5rem; }
+.student-form { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem; padding: 1.25rem; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-card); }
+.student-form label { display: grid; align-content: start; gap: 0.4rem; color: var(--color-ink); font-size: var(--font-small); font-weight: 600; }
+.student-form input { width: 100%; padding: 0.7rem 0.8rem; border: 1px solid var(--color-border); border-radius: 8px; color: var(--color-ink); background: var(--color-background); font: inherit; font-weight: 400; }
+.student-form input[aria-invalid='true'] { border-color: #c54d5e; }
+.student-form input:focus { outline: 2px solid var(--color-primary); outline-offset: 1px; }
+.courses-field { grid-column: 1 / -1; }
+.courses-field span { color: var(--color-muted); font-weight: 400; }
+.primary-button { justify-self: start; padding: 0.7rem 1rem; border: 0; border-radius: 8px; color: #fff; background: #286b52; font: inherit; font-weight: 700; cursor: pointer; }
+.primary-button:hover { background: #1d503d; }
+.field-error { color: #c54d5e; font-size: 0.75rem; font-weight: 500; }
+.success-message { margin: 0 0 1rem; padding: 0.8rem 1rem; border: 1px solid #a8d2b6; border-radius: 8px; color: var(--color-primary-dark); background: var(--color-soft); }
+.student-card .remove-button { margin-top: 1rem; color: #a33e5c; }
+:root[data-theme='dark'] .course-tag.blue { color: #c0d8f7; background: #2d4055; }
+:root[data-theme='dark'] .course-tag.green { color: #c1e8ce; background: #294437; }
+:root[data-theme='dark'] .course-tag.orange { color: #f4d2a7; background: #4b3926; }
+:root[data-theme='dark'] .favorite-button.is-favorite { border-color: #704654; background: #432934; }
+:root[data-theme='dark'] .primary-button { color: #14231a; background: #8ccca9; }
+:root[data-theme='dark'] .primary-button:hover { background: #b5e8c9; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .student-card { padding: 1.25rem; border: 1px solid var(--color-border); border-radius: 14px; background: var(--color-card); box-shadow: 0 5px 18px rgb(32 49 43 / 3%); }
 .student-identity { display: flex; align-items: center; gap: 0.8rem; }
@@ -57,6 +78,8 @@ main { padding-top: 2rem; }
   .dashboard-header { align-items: flex-start; flex-direction: column; }
   .student-tools { align-items: stretch; flex-direction: column; }
   .search-control { width: 100%; }
+  .student-form { grid-template-columns: 1fr; }
+  .courses-field { grid-column: auto; }
   .dashboard-header h1 { font-size: 1.7rem; }
   .section-heading { align-items: flex-start; flex-direction: column; }
   .student-list, .summary-stats { grid-template-columns: 1fr; }

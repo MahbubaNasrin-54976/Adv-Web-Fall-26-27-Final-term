@@ -22,6 +22,17 @@
   --space-large: 1.5rem;
 }
 
+:root[data-theme='dark'] {
+  --color-primary: #8ccca9;
+  --color-primary-dark: #b5e8c9;
+  --color-ink: #e9f2ec;
+  --color-muted: #a2b1a8;
+  --color-border: #34453c;
+  --color-background: #141c17;
+  --color-card: #1d2922;
+  --color-soft: #293c30;
+}
+
 * { box-sizing: border-box; }
 body { min-width: 320px; min-height: 100vh; margin: 0; font-size: var(--font-body); }
 a { color: inherit; }
