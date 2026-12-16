@@ -9,8 +9,9 @@ A simple Student Dashboard built with React, TypeScript, and Vite for Lab Task 1
 - Student information, GPA, and enrolled courses
 - TypeScript prop types and PropTypes validation
 - Responsive layout with shared CSS variables
+- Simulated student loading, live search, favorite count, and sorting controls
 
-This is the static UI for Lab 1. Search, state management, forms, and context are not included.
+This version includes Lab 1 and Lab 2. Forms and context are not included.
 
 ## Run the project
 

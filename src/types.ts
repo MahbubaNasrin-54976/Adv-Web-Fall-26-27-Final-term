@@ -18,3 +18,5 @@ export type NavigationLink = {
   label: string
   href: string
 }
+
+export type SortOption = 'default' | 'name' | 'gpa'
